@@ -1,0 +1,54 @@
+.led-steps{background:#eee2c7;color:#272624}
+.steps-cover-stage{background:#dbb26a}
+[data-motion] .steps-cover-stage{min-height:166svh}
+.steps-cover{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(14px,5vw,72px);padding-block:clamp(30px,7vh,86px);min-height:min(72svh,700px)}
+[data-motion] .steps-cover{position:sticky;top:var(--header);min-height:calc(100svh - var(--header))}
+.steps-cover h1{font-size:clamp(2.55rem,7vw,7.2rem);line-height:1.17;margin:12px 0}
+.steps-cover p,.steps-bench p{font-size:clamp(1rem,1.7vw,1.3rem)}
+.steps-cover a{display:inline-block;margin-top:16px;padding:7px 15px;background:#282624;color:#ffeacc}
+.steps-marquee{padding:clamp(7px,2vw,27px);border:1px solid #36291a;background:#69503c;box-shadow:0 8px 0 #3f3026}
+.step-lamps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(2px,.8vw,10px)}
+.step-lamp{min-width:0;display:grid;justify-items:center;gap:6px;background:#262523;border:1px solid #756b51;padding:clamp(4px,1vw,13px) 1px;color:#f5dcc2}
+.step-lamp i{display:block;width:min(90%,34px);aspect-ratio:1;border-radius:50%;background:#554034;border:1px solid #ad7559}
+.step-lamp[data-lit=true] i{background:#f97550;box-shadow:0 0 9px #f97550aa}
+.step-lamp span{font:600 clamp(.52rem,1vw,.8rem) var(--mono)}
+[data-motion] .steps-marquee .step-lamp i{
+  --energy:clamp(0,(var(--scene-progress,0) - var(--order) * .1) * 5,1);
+  opacity:calc(.25 + .75 * var(--energy));
+  scale:calc(.72 + .28 * var(--energy));
+}
+.steps-bench{background:#2a2826;color:#f5dfbf;padding-block:clamp(30px,6vw,90px)}
+.steps-bench .section-head .mono{color:#f9ba79;border-color:currentColor}
+.steps-controls{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.steps-controls button{background:#ddb575;color:#241e1a;border:1px solid #e7c993;padding:6px 9px}
+.steps-controls button:last-child{background:#473a30;color:#f5dfbf}
+.steps-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps-instrument{min-width:0;background:#191818;border:1px solid #9a7d58;padding:clamp(6px,1.65vw,20px)}
+.steps-instrument h3{margin:0 0 8px;color:#f9ba79}
+.steps-register{display:flex;justify-content:space-between;gap:5px;margin-top:9px}
+.steps-status{padding-top:8px}
+.steps-report > .scene[data-scene="steps-contacts"]{--surface:#ebd4a4}
+.steps-report > .scene[data-scene="steps-wire"]{--surface:#acbbad}
+.steps-report > .scene[data-scene="steps-probe"]{--surface:#e6ba9e}
+.steps-report > .scene[data-scene="steps-code"]{--surface:#382b27;--scene-ink:#f4dfc4}
+.steps-report > .scene[data-scene="steps-result"]{--surface:#efe2c7}
+.steps-report .scene .section-head .mono{color:inherit}
+.steps-report tr[data-current=true]{background:#ffd18f}
+.steps-code-choice{display:flex;flex-wrap:wrap;gap:9px 16px;border:1px solid #8a725f;margin:0 0 9px}
+.steps-code-choice label{display:flex;gap:4px}
+.step-art{background:#52473118;border-block:1px solid currentColor;overflow:hidden;font:700 14px var(--mono)}
+[data-motion] .step-contact{transform-origin:135px 128px;transform:rotate(calc(-28deg * (1 - var(--scene-progress,0))))}
+[data-motion] .step-wire{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,(var(--scene-progress,0) - var(--order) * .07) * 2.2,1))}
+[data-motion] .step-probe{transform:translateY(calc(68px * var(--scene-progress,0)))}
+[data-motion] .step-card{transform:translateX(calc(-45px * var(--scene-progress,0)))}
+[data-motion] .step-trace{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--scene-progress,0))}
+.led-steps .handoff{background:#503a30}
+@media(max-width:700px){.steps-cover{grid-template-columns:1fr;align-content:center}.steps-panels{grid-template-columns:1fr}}
+.steps-cover-links{display:flex;gap:0 8px;flex-wrap:wrap}
+.steps-cover-links a:last-child{background:#f4ddb0;color:#29231d;border:1px solid #6f583b}
+.steps-code-jump{display:inline-block;margin-top:8px;color:#ffd398;text-decoration:underline;text-underline-offset:.2em}
+.code-panel.steps-listing{border:1px solid #a6886b;color:#fff2d7}
+.code-panel.steps-listing pre{max-height:none;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps-listing pre code{color:inherit}
+.steps-listing>div{flex-wrap:wrap}
+[data-motion] .steps-listing>div{opacity:1;translate:none}

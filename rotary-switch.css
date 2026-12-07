@@ -1,0 +1,47 @@
+.rotary{background:#ead7b8;color:#322a25}
+.rotary-intro{background:#c96244}
+[data-motion] .rotary-intro{min-height:175svh}
+.rotary-cover{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(15px,7vw,105px);padding-block:clamp(20px,5vh,65px);min-height:min(70svh,680px)}
+[data-motion] .rotary-cover{position:sticky;top:var(--header);min-height:calc(100svh - var(--header))}
+.rotary-cover h1{font-size:clamp(2.4rem,7.8vw,7.4rem);line-height:1.1;margin:13px 0;color:#251d18}
+.rotary-cover p,.rotary-bench p{font-size:clamp(1rem,2vw,1.3rem)}
+.rotary-cover a{display:inline-block;padding:8px 15px;margin-top:14px;background:#28211e;color:#ffe4b8}
+.rotary-cover-art{position:relative;isolation:isolate;aspect-ratio:1;max-width:min(500px,54svh);width:100%;margin-inline:auto;background:#f2dfb6;overflow:hidden;border:1px solid #372821;display:grid;place-items:center;direction:ltr}
+.rotary-ring{position:absolute;inset:9%;border-radius:50%;background:repeating-conic-gradient(#292324 0 1.4deg,transparent 1.4deg 22.5deg);mask:radial-gradient(transparent 58%,#000 59%)}
+.rotary-cover-art span{z-index:1;color:#f2dfb6;text-align:center;font:700 clamp(1rem,4vw,3.3rem) var(--mono);background:#292324;border-radius:50%;width:57%;aspect-ratio:1;display:grid;place-content:center}
+.rotary-cover-art i{position:absolute;width:3%;height:13%;top:14%;left:48.5%;background:#3a666a;transform-origin:50% 277%}
+.rotary-cover-art b{position:absolute;bottom:5%;left:6%;font:700 1rem var(--mono)}
+[data-motion] .rotary-cover-art i{transform:rotate(calc(315deg * var(--scene-progress,0)))}
+[data-motion] .rotary-cover-art span{scale:calc(.75 + .25 * var(--scene-progress,0))}
+.rotary-bench{background:#312a29;color:#ffebc4;padding-block:clamp(30px,6vw,88px)}
+.rotary-bench .section-head .mono{color:#ffc48b;border-color:currentColor}
+.rotary-rig{max-width:890px;margin:22px auto 0;display:grid;align-items:center;gap:clamp(4px,2vw,22px);grid-template-columns:1fr 1.5fr 1fr;background:#453634;border:1px solid #a28066;padding:clamp(6px,2vw,25px)}
+.rotary-control{min-width:0;text-align:center}
+.rotary-control svg{max-width:140px;margin:auto;font:700 34px var(--mono)}
+.rotary-control input{width:100%;min-height:28px;accent-color:#ffc48b}
+.rotary-control label{font-size:clamp(.73rem,1.6vw,1rem)}
+.rotary-screen{display:grid;grid-template-columns:1fr 1fr;gap:3px;min-width:0}
+.rotary-screen .digit-module{padding:clamp(2px,1vw,10px);background:#1b1d18}
+.rotary-screen .digit-module .lit{fill:#ffc685}
+.rotary-screen span{font: .65rem var(--mono)}
+.rotary-modes{max-width:890px;margin:16px auto 0;display:flex;flex-wrap:wrap;gap:8px 14px;border:1px solid #9a7d64}
+.rotary-modes label{display:flex;align-items:center;gap:5px}
+.rotary-modes input{accent-color:#ffc48b}
+.rotary-registers{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:4px;margin:12px auto 0;max-width:890px}
+.rotary-registers div{padding:5px;background:#4b3830}
+.rotary-registers dd{margin:0;color:#ffc48b}
+.rotary-report > .scene[data-scene="rotary-split"]{--surface:#e7cba3}
+.rotary-report > .scene[data-scene="rotary-circuit"]{--surface:#b1c1ae}
+.rotary-report > .scene[data-scene="rotary-procedure"]{--surface:#eac093}
+.rotary-report > .scene[data-scene="rotary-code"]{--surface:#392e2b;--scene-ink:#ffe4b8}
+.rotary-report > .scene[data-scene="rotary-results"]{--surface:#ebd7b5}
+.rotary-report > .scene .section-head .mono{color:inherit}
+.rotary-art{background:#53422a14;border-block:1px solid currentColor;overflow:hidden;font:700 12px var(--mono)}
+[data-motion] .rotary-byte-upper{transform:translateX(calc(-35px * var(--scene-progress,0)))}
+[data-motion] .rotary-byte-lower{transform:translateX(calc(35px * var(--scene-progress,0)))}
+[data-motion] .rotary-bridge{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--scene-progress,0))}
+[data-motion] .rotary-detent{transform-origin:210px 99px;transform:rotate(calc(var(--scene-progress,0) * 270deg))}
+[data-motion] .rotary-rom{transform:translateX(calc(-74px * var(--scene-progress,0)))}
+[data-motion] .rotary-tick{transform:translateX(calc(230px * var(--scene-progress,0)))}
+.rotary .handoff{background:#392e2b}
+@media(max-width:650px){.rotary-cover{grid-template-columns:1fr;align-content:center;gap:12px}.rotary-cover-art{max-width:min(265px,44svh)}}

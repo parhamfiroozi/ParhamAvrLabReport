@@ -1,0 +1,95 @@
+.seven{--instrument:#23382f;--phosphor:#ffc76f;--metal:#c3c79d;background:#eae7d0;color:#1e2e25}
+.seven-cover{padding-block:clamp(44px,8vw,115px);border-bottom:1px solid #263c30}
+.seven-cover>.mono{color:#44604f;display:inline-block;border-top:5px solid currentColor;padding-top:9px}
+.seven-cover h1{max-width:18ch;font-size:clamp(2.1rem,6.5vw,6.5rem);line-height:1.15;letter-spacing:-.045em;margin:14px 0}
+.seven-cover p{font-size:clamp(1rem,2vw,1.4rem);margin-bottom:24px}
+.seven-cover a{display:inline-block;background:var(--instrument);color:#fff5cf;padding:8px 16px;margin-top:20px}
+.digit-bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(3px,1vw,14px);background:#24382e;border:1px solid #77836c;padding:clamp(7px,1.6vw,22px);max-width:700px;margin-inline:auto}
+.digit-module{position:relative;display:grid;justify-items:center;background:#141d18;min-width:0;border:1px solid #737a5e;padding:clamp(5px,1.2vw,18px);color:#c0c5a6}
+.digit-module[data-enabled=true]{border-color:var(--phosphor);box-shadow:inset 0 0 17px #ffc76f28}
+.digit-module svg{fill:#30382a;max-width:84px;width:90%}
+.digit-module .lit{fill:var(--phosphor);filter:drop-shadow(0 0 3px #b98343)}
+.digit-module span{font-size:clamp(.55rem,1.4vw,.85rem);margin-top:5px}
+.seven-probe{background:var(--instrument);color:#fff5cf;scroll-margin-top:var(--header)}
+.seven-probe.is-scrubbing{height:245svh}
+.seven-probe-stage{position:relative;top:0;padding:clamp(14px,4vh,42px) 0;background:var(--instrument)}
+.is-scrubbing .seven-probe-stage{position:sticky;top:var(--header);min-height:calc(100svh - var(--header));display:grid;align-items:center}
+.seven-instrument{max-width:760px}
+.seven-instrument .section-head .mono{color:var(--phosphor);border-color:currentColor}
+.seven-instrument .section-head h2{margin:7px 0 13px;font-size:clamp(1.5rem,4vw,3.4rem)}
+.seven-readout{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.seven-readout strong{font:700 clamp(1.3rem,3vw,2.3rem) var(--mono);color:var(--phosphor)}
+.seven-trace{position:relative;height:12px;margin-top:14px;background:#60735c}
+.seven-trace span{display:block;height:100%;background:repeating-linear-gradient(90deg,#ecb25f 0 2px,#af8650 2px 5px)}
+.seven-trace i{position:absolute;inset-block:-4px;border-left:3px solid white}
+.seven-instrument input{min-width:0;width:70%;min-height:32px;accent-color:var(--phosphor)}
+.seven-report{max-width:1150px}
+.seven-report .section-head .mono{color:#385646;border-color:currentColor}
+.seven-report p{font-size:clamp(1rem,1.35vw,1.18rem)}
+.seven-report table+p,.seven-report figure+p{margin-top:16px}
+.seven-map{background:#f4f0dd;border:1px solid #768273}
+.seven .handoff{background:#263c30;margin-bottom:24px}
+@media(max-height:600px){.seven-probe-stage .digit-module svg{max-height:22svh}}
+@media(max-width:420px){.top nav{gap:7px}.top nav a{white-space:nowrap;font-size:.8rem}.seven-report td,.seven-report th{font-size:.875rem;padding-inline:4px}}
+@media(max-width:450px){.top nav a:first-child{display:none}.top nav{gap:7px}}
+@media(max-width:330px){.top nav a[href="#circuit"]{display:none}}
+
+/* Experiment 4 is staged as a bench instrument and a set of working controls. */
+.seven-assembly{background:#eae7d0}
+[data-motion] .seven-assembly{min-height:175svh}
+[data-motion] .seven-cover{position:sticky;top:var(--header);min-height:calc(100svh - var(--header))}
+.seven-cover{padding-block:clamp(22px,4vh,50px)}
+.seven-cover h1{font-size:clamp(2rem,5.5vw,5.1rem)}
+.seven-cover p{margin-bottom:clamp(12px,3vh,24px)}
+.seven-cover a{margin-top:12px}
+.seven-console{width:min(100%,800px);margin:auto;background:#46634f;padding:clamp(10px,2vw,22px);border:1px solid #29392a;box-shadow:0 9px 0 #263b2f,inset 0 0 0 3px #99a684}
+.seven-console .digit-bank{max-width:none;overflow:hidden;background:#21342b}
+.seven-console .digit-module{box-shadow:inset 0 2px 12px #0005}
+[data-motion] .seven-console .digit-module{
+  --seat:clamp(0,(var(--scene-progress,0) - var(--order) * .12) * 2.3,1);
+  transform:translateY(calc((1 - var(--seat)) * -114%)) rotate(calc((1 - var(--seat)) * -12deg));
+  opacity:calc(.18 + .82 * var(--seat));
+}
+[data-motion] .seven-console .lit{opacity:clamp(.06,(var(--scene-progress,0) - .51) * 4,1)}
+.seven-bus{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:8px;text-align:center;color:#d4d6b6;gap:2px}
+.seven-bus span{border-bottom:3px solid #698371;padding:3px 0;font-size:clamp(.55rem,1.2vw,.8rem)}
+.seven-bus .bus-low{color:#ffc76f;border-color:#ffc76f}
+.seven-report{max-width:none}
+.seven-report > .scene[data-scene]{--scene-ink:#23382d;--shape:#aa6938;--wave:#385646}
+.seven-report > .scene[data-scene="seven-selector"]{--surface:#e1d6ae}
+.seven-report > .scene[data-scene="seven-patch"]{--surface:#b1c3a7}
+.seven-report > .scene[data-scene="seven-bench"]{--surface:#edc697}
+.seven-report > .scene[data-scene="seven-register"]{--surface:#25382d;--scene-ink:#fff0cf}
+.seven-report > .scene[data-scene="seven-meter"]{--surface:#f1e3bf}
+.seven-report > .scene .section-head .mono{color:inherit}
+.seven-art{display:block;overflow:hidden;font:700 14px var(--mono);background:#453d2410;border-block:1px solid currentColor}
+.seven-wire{fill:none;stroke-width:7;stroke-linecap:round}
+[data-motion] .seven-rotor{transform-origin:240px 130px;transform:rotate(calc(360deg * var(--scene-progress,0)))}
+[data-motion] .seven-wire{
+ stroke-dasharray:1;
+ stroke-dashoffset:calc(1 - clamp(0,(var(--scene-progress,0) - var(--order) * .11) * 2,1));
+}
+[data-motion] .seven-cartridge{transform:translateY(calc(-107px * (1 - clamp(0,(var(--scene-progress,0) - var(--order) * .13) * 2,1))))}
+[data-motion] .seven-switch{transform:translateY(calc(-46px * clamp(0,(var(--scene-progress,0) - var(--order) * .075) * 3,1)))}
+[data-motion] .seven-needle{transform-origin:240px 172px;transform:rotate(calc(180deg * var(--scene-progress,0)))}
+@media(max-height:640px){
+  .seven-cover h1{font-size:clamp(1.6rem,4.7vw,3.5rem);margin-block:9px}
+  .seven-console .digit-module svg{max-height:18vh}
+  .seven-cover p{line-height:1.55}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-motion] .seven-assembly{min-height:0}
+  [data-motion] .seven-cover{position:relative;top:auto;min-height:0}
+  [data-motion] .seven-console .digit-module,[data-motion] .seven-art g,[data-motion] .seven-switch{transform:none;opacity:1}
+  [data-motion] .seven-wire{stroke-dashoffset:0}
+  [data-motion] .seven-console .lit{opacity:1}
+}
+
+[data-motion] .seven-cover{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+@media(max-width:450px){
+  header.top nav a:first-child{display:none}
+  header.top nav{gap:8px}
+}
+@media(max-width:345px){
+  header.top nav a[href="#circuit"]{display:none}
+}

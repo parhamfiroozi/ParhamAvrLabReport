@@ -1,0 +1,56 @@
+.flash{color:#202e2c;background:#eee6cd}
+.flash-links,.flash-controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.flash-links a,.flash-controls button{padding:7px 12px;background:#273934;color:#fff4d5;border:1px solid #acac85}
+.flash-links a:last-child{background:#e9dfb7;color:#273934}
+.flash .step-lamp[data-lit=true] i{background:#ffbc62;box-shadow:0 0 10px #ffbc6288}
+.flash-cycle{background:#253431;color:#fff0ca;scroll-margin-top:var(--header)}
+.flash-cycle.is-scrubbing{height:213svh}
+.flash-stage{padding:clamp(20px,5vh,55px) 0;background:#253431}
+.flash-cycle.is-scrubbing .flash-stage{position:sticky;top:var(--header);min-height:calc(100svh - var(--header));display:grid;align-items:center}
+.flash-instrument{max-width:850px}
+.flash-instrument .section-head .mono{color:#ffcf87;border-color:currentColor}
+.flash-readout{display:flex;justify-content:space-between;margin-bottom:11px;align-items:center}
+.flash-readout strong{font:700 clamp(1.4rem,3.5vw,2.7rem) var(--mono)}
+.flash-timeline{height:21px;position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:13px;text-align:center;font:.8rem var(--mono)}
+.flash-timeline span{background:#edb269;color:#1e2d29;display:grid;place-items:center}
+.flash-timeline span:nth-child(2){background:#50615a;color:#fff0ca}
+.flash-timeline i{position:absolute;inset-block:-4px;border-left:2px solid white}
+.flash-controls input{flex:1 1 110px;min-width:0;accent-color:#ffbc62}
+.flash-report > .scene[data-scene="flash-theory"]{--surface:#ded3ae}
+.flash-report > .scene[data-scene="flash-circuit"]{--surface:#b7c7af}
+.flash-report > .scene[data-scene="flash-procedure"]{--surface:#e7cb9a}
+.flash-report > .scene[data-scene="flash-code"]{--surface:#263632;--scene-ink:#fff0ca}
+.flash-report > .scene[data-scene="flash-results"]{--surface:#eedfc1}
+.flash-report .scene .section-head .mono{color:inherit}
+.flash-circuit{color:#30312e}
+.code-panel.flash-code pre{max-height:none;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.flash-report table+p,.flash-report figure+p{margin-top:12px}
+.flash .handoff{background:#263632}
+.flash-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(16px,6vw,100px)}
+.flash-opening h1{font-size:clamp(2.45rem,7vw,7rem);line-height:1.06;margin-block:14px}
+.flash-opening p{font-size:clamp(1rem,1.7vw,1.28rem)}
+.flash-opening-copy>.mono{color:#ffce80;padding-top:9px;border-top:4px solid currentColor;display:inline-block}
+.flash-stage{background:#182521}
+.flash-stage[data-phase=on]{background:radial-gradient(ellipse at 24% 52%,#514331 0%,#253431 53%,#253431 100%)}
+.flash-instrument{width:100%;padding:clamp(9px,2vw,26px);background:#171d17;border:1px solid #9e9375;box-shadow:0 8px 0 #111815}
+.flash-state{display:flex;justify-content:space-between;gap:5px;color:#d0caaa;padding-bottom:6px;border-bottom:1px solid #796e55;margin-bottom:7px}
+.flash-state strong{color:#d4cdb1}
+.flash-stage[data-phase=on] .flash-state strong{color:#ffc574}
+.flash-instrument .step-lamp i{width:min(90%,43px)}
+.flash-flaps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:10px;background:#2c3b32;font:700 clamp(1rem,3vw,2.2rem) var(--mono)}
+.flash-flaps>div{height:1.6em;overflow:hidden;background:#ede1bf;text-align:center}
+.flash-flaps b{display:grid;place-items:center;height:1.6em}
+[data-motion] .flash-flaps>div>div{transform:translateY(calc(-1.6em * var(--scene-progress,0)))}
+.flash-art{border-block:1px solid currentColor;display:block;overflow:hidden}
+[data-motion] .flash-branch{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,(var(--scene-progress,0) - var(--order) * .08) * 2.7,1))}
+[data-motion] .flash-probe{transform:translateY(calc(65px * var(--scene-progress,0)))}
+.flash-write{background:#3e473a}
+[data-motion] .flash-write-on{background:rgb(204 125 55 / clamp(0,1 - var(--scene-progress,0) * 1.65,.48))}
+[data-motion] .flash-write-off{background:rgb(204 125 55 / clamp(0,var(--scene-progress,0) * 1.7 - .62,.48))}
+[data-motion] .flash-ink-trace{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--scene-progress,0))}
+[data-motion] .flash-chart-marker{transform:translateX(calc(336px * var(--scene-progress,0)))}
+@media(max-width:700px){
+  .flash-opening{grid-template-columns:minmax(0,1fr);gap:14px}
+  .flash-opening h1{font-size:clamp(2.15rem,9vw,4rem);margin-block:8px}
+}
+@media(max-height:500px){.flash-stage{padding-block:8px}.flash-opening h1{font-size:clamp(1.6rem,6vw,3rem)}}

@@ -1,0 +1,57 @@
+.lab-cover{background:#e9dfc7;color:#292723;scroll-margin-top:var(--header);border-bottom:1px solid #292723}
+.lab-cover-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - var(--header));align-items:center;gap:clamp(22px,5vw,80px);padding-block:clamp(30px,8vh,98px)}
+.lab-cover-title>.mono{display:inline-block;color:#26498a;border-top:5px solid currentColor;padding-top:8px}
+.lab-cover-title h2{font-size:clamp(2.9rem,8vw,8.6rem);line-height:1.08;letter-spacing:-.045em;margin:13px 0 16px;font-weight:900}
+.lab-cover-subtitle{font-size:clamp(1rem,1.8vw,1.35rem)}
+.lab-cover-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.lab-cover-actions a{padding:9px 15px;border:1px solid #292723;background:#292723;color:#fff2cb}
+.lab-cover-actions a:last-child{background:transparent;color:#292723}
+.lab-cover-profile{--profile-ink:#fff0ce;background:#26498a;color:var(--profile-ink);padding:clamp(18px,3.7vw,52px);position:relative;border-top:8px solid #ec5a38;box-shadow:7px 7px 0 #292723}
+.lab-cover-profile>.mono{color:#ffcf85}
+.lab-cover-profile h1{font:900 clamp(2rem,4.5vw,5.2rem)/1 "Space Grotesk Variable",Arial,sans-serif;letter-spacing:-.065em;margin:7px 0 20px;overflow-wrap:anywhere}
+.lab-cover-profile dl{margin:0}
+.lab-cover-profile dl div{border-top:1px solid #a7add0;padding:10px 0}
+.lab-cover-profile dt{font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#ffcf85;margin-bottom:4px}
+.lab-cover-profile dd{margin:0;line-height:1.4}
+.lab-cover-profile dd strong,.lab-cover-profile dd span{display:block}
+.lab-cover-profile dd strong{font-size:clamp(1rem,1.5vw,1.3rem)}
+.lab-cover-profile dd span{font-size:clamp(.87rem,1.2vw,1.04rem)}
+.lab-cover-id{font:700 clamp(1.02rem,1.6vw,1.3rem) var(--mono);letter-spacing:.065em}
+@media(max-width:690px){.lab-cover-layout{grid-template-columns:1fr;min-height:auto}.lab-cover-title h2{font-size:clamp(2.5rem,10vw,4.9rem)}.lab-cover-profile{margin-inline-end:7px}}
+
+/* Scroll puts the printed accents and academic details in register. */
+.lab-cover{--cover-progress:var(--scene-progress,0)}
+[data-motion] .lab-cover{min-height:148svh}
+[data-motion] .lab-cover-layout{position:sticky;top:var(--header)}
+.lab-cover-profile{isolation:isolate;overflow:hidden;border-top:0;padding-top:calc(clamp(18px,3.7vw,52px) + 8px)}
+.lab-cover-profile::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:#ec5a38;transform-origin:left}
+.lab-cover-profile::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,#fff6c700 0 12px,#fff6c71c 12px 13px);pointer-events:none;clip-path:polygon(100% 0,100% 100%,64% 100%)}
+[data-motion] .lab-cover-profile::before{transform:scaleX(calc(.15 + .85 * var(--cover-progress)))}
+[data-motion] .lab-cover-profile::after{transform:translateX(calc(36px - 36px * var(--cover-progress)))}
+[data-motion] .lab-cover-profile h1{transform:translateX(calc(-7px + 7px * var(--cover-progress)))}
+[data-motion] .lab-cover-profile dl div{
+  --profile-seat:clamp(0,(var(--cover-progress) - .12 * var(--profile-order)) * 2.1,1);
+  transform:translateX(calc((1 - var(--profile-seat)) * (10px + 3px * var(--profile-order))));
+}
+.lab-cover-profile dl div{position:relative}
+.lab-cover-profile dl div::before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:#ffcf85;transform-origin:left}
+[data-motion] .lab-cover-profile dl div::before{transform:scaleX(var(--profile-seat))}
+.lab-cover-index{padding-top:clamp(30px,6vw,66px);margin-bottom:clamp(30px,6vw,66px)}
+.lab-cover-index .chapter-grid li>*{position:relative}
+.lab-cover-index .chapter-grid .available a::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#263f74;transform-origin:left}
+[data-motion] .lab-cover-index .chapter-grid .available a::after{transform:scaleX(clamp(0,(var(--scene-progress,0) - .075 * var(--index-order)) * 2,1))}
+@media(max-width:690px){
+  .lab-cover-layout{padding-block:clamp(19px,4svh,42px);gap:17px}
+  [data-motion] .lab-cover{min-height:calc(124svh + 100px)}
+  .lab-cover-title h2{margin-block:7px 10px}
+  .lab-cover-profile h1{margin-bottom:12px}
+  .lab-cover-profile dl div{padding-block:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-motion] .lab-cover{min-height:0}
+  [data-motion] .lab-cover-layout{position:static}
+  [data-motion] .lab-cover-profile::before,[data-motion] .lab-cover-profile::after,
+  [data-motion] .lab-cover-profile h1,[data-motion] .lab-cover-profile dl div,
+  [data-motion] .lab-cover-profile dl div::before,[data-motion] .lab-cover-index .chapter-grid .available a::after{transform:none}
+}
+
